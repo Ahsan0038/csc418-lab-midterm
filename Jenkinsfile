@@ -3,7 +3,7 @@ pipeline {
     options { disableConcurrentBuilds(); skipDefaultCheckout(true) }
     triggers { githubPush() }
     parameters {
-        booleanParam(name: 'PUBLISH_HUB', defaultValue: false, description: 'Publish after health check using dockerhub-038')
+        booleanParam(name: 'PUBLISH_HUB', defaultValue: true, description: 'Publish after health check using dockerhub-038')
     }
     stages {
         stage('Docker Environment Check') {
