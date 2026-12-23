@@ -47,3 +47,6 @@ For an optional Docker Hub push, create username/password credential dockerhub-0
 ## Demonstration
 
 Push a working revision, record its SHA and save a new submission. Temporarily disable the URL validation condition in portal.py and push. Verify failing tests, skipped deployment, unchanged portal image and retained submission. Restore the condition and push. Verify successful tests, updated image, healthy response and the same saved submission. Retain the webhook delivery, build history, test reports and persistence screenshots.
+
+## Lab Final Examination
+[Complete Lab Final Instructions](README-Lab-Final.md)
