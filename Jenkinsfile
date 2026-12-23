@@ -3,7 +3,7 @@ pipeline {
     options { disableConcurrentBuilds(); skipDefaultCheckout(true) }
     triggers { githubPush() }
     parameters {
-        booleanParam(name: 'PUBLISH_HUB', defaultValue: true, description: 'Publish after health check using dockerhub-038')
+        booleanParam(name: 'PUBLISH_HUB', defaultValue: true, description: 'Publish after health check using dockerhub-final-038')
     }
     stages {
         stage('Docker Environment Check') {
@@ -77,7 +77,7 @@ pipeline {
         success {
             script {
                 if (params.PUBLISH_HUB) {
-                    withCredentials([usernamePassword(credentialsId: 'dockerhub-038', usernameVariable: 'HUB_USER', passwordVariable: 'HUB_TOKEN')]) {
+                    withCredentials([usernamePassword(credentialsId: 'dockerhub-final-038', usernameVariable: 'HUB_USER', passwordVariable: 'HUB_TOKEN')]) {
                         powershell '''
                             $ErrorActionPreference = "Stop"
                             $env:DOCKER_CONFIG = Join-Path $env:TEMP ([guid]::NewGuid().ToString())
