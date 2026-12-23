@@ -1,5 +1,6 @@
 """Assignment portal: Python standard library only."""
 import json
+import os
 import sqlite3
 from contextlib import closing
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -28,7 +29,7 @@ def validate_submission(data):
     return None
 
 
-def create_server(db_path="submissions.db", port=5000):
+def create_server(db_path="submissions.db", port=5000, host="127.0.0.1"):
     with closing(sqlite3.connect(str(db_path))) as db, db:
         db.execute("""CREATE TABLE IF NOT EXISTS submissions (
             id INTEGER PRIMARY KEY, name TEXT, registration_number TEXT,
@@ -80,12 +81,17 @@ def create_server(db_path="submissions.db", port=5000):
                 submission_id = cursor.lastrowid
             self.send_json(201, {"id": submission_id, "message": "Submission saved."})
 
-    return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    return ThreadingHTTPServer((host, port), Handler)
 
 
 if __name__ == "__main__":
-    server = create_server()
-    print("Portal: http://127.0.0.1:5000", flush=True)
+    data_dir = Path(os.environ.get("DATA_DIR", "data"))
+    port = int(os.environ.get("PORT", "5000"))
+    if not 1 <= port <= 65535:
+        raise ValueError("PORT must be between 1 and 65535")
+    data_dir.mkdir(parents=True, exist_ok=True)
+    server = create_server(data_dir / "submissions.db", port=port, host="0.0.0.0")
+    print(f"Portal: http://127.0.0.1:{port}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
