@@ -79,7 +79,7 @@ def create_server(db_path="submissions.db", port=5000, host="127.0.0.1"):
                     "INSERT INTO submissions (name, registration_number, assignment_title, submission_url) VALUES (?, ?, ?, ?)",
                     [data.get(key, "").strip() for key in fields])
                 submission_id = cursor.lastrowid
-            self.send_json(201, {"id": submission_id, "message": "Submission saved."})
+            self.send_json(200, {"id": submission_id, "message": "Submission saved."})
 
     return ThreadingHTTPServer((host, port), Handler)
 
